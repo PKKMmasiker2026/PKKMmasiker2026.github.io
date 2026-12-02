@@ -1,56 +1,24 @@
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel Guru - PKKM MAS IKER 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKKM MASIKER 2026</title>
 <style>
-body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:20px}
-.card{max-width:600px;margin:auto;background:#fff;border-radius:20px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-h1{text-align:center;color:#1e3a5f;font-size:24px;line-height:1.3}
-p{text-align:center;color:#555}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:15px 0;box-sizing:border-box;font-size:16px}
-.guru{display:flex;justify-content:space-between;align-items:center;background:#f7f9fc;padding:12px 15px;border-radius:12px;margin-bottom:10px}
-.guru b{font-size:16px}
-.btn{background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+body{font-family:sans-serif;background:#f0f4f8;padding:20px;text-align:center}
+h1{color:#14532d}
+.card{background:white;padding:15px;margin:10px auto;max-width:400px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+a{display:block;background:#16a34a;color:white;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>Panel Guru - Unggah Bukti Kinerja PKKM</h1>
-<p>MAS IKER - Tahun 2026<br>Silakan pilih nama untuk mengunggah bukti kinerja</p>
-<input type="text" id="cari" placeholder="Cari nama guru..." onkeyup="filter()">
-<div id="list"></div>
-</div>
-<script>
-const data=[
-["Nur Hidayah, S.Pd.","#"],
-["Indriyati, S.Pd., M.Pd.","#"],
-["Ibnu Fajrul Falah, S.Pd","#"],
-["Anjar Divoyanti, S.Hum.","#"],
-["Rini Suprihatiningsih, SE","#"],
-["Lies Afriani Rohmi","#"],
-["Khuriyatul Abadiyah, SE","#"],
-["Anna Umi Sahara, SPd","#"],
-["Sobari, S.Pd","#"],
-["Siti Ainur Rohmah, S.Ag., M.Pd.","#"],
-["Siti Ulin Nuril Hidayah, S.Pd.","#"],
-["Ibnu Iman, SE., MM.","#"],
-["Musrohan, S.Pd.","#"]
-];
-function tampil(f=""){const l=document.getElementById("list");l.innerHTML="";data.forEach((g,i)=>{if(g[0].toLowerCase().includes(f.toLowerCase())){l.innerHTML+=`<div class="guru"><b>${i+1}. ${g[0]}</b><button class="btn" onclick="window.open('${g[1]}','_blank')">Unggah Bukti</button></div>`}})}
-function filter(){tampil(document.getElementById("cari").value)}
-tampil();
-</script>
-<script>
-setInterval(()=>{
-  document.querySelectorAll('a').forEach(a=>{
-    if(a.getAttribute('href')==='#'){
-      a.href='https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe';
-      a.target='_blank';
-    }
-  });
-},500);
-</script>
+<h1>PKKM MASIKER 2026</h1>
+<p>Silahkan klik nama untuk Unggah Bukti</p>
+
+<div class="card">Nur Hidayah, S.Pd.<a href="https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe" target="_blank">Unggah Bukti</a></div>
+<div class="card">Indriyati, S.Pd., M.Pd.<a href="https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe" target="_blank">Unggah Bukti</a></div>
+<div class="card">Turohmah, S.Pd.<a href="https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe" target="_blank">Unggah Bukti</a></div>
+<div class="card">Khusnul Khotimah, S.Pd.<a href="https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe" target="_blank">Unggah Bukti</a></div>
+<div class="card">Sela, S.Pd.<a href="https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe" target="_blank">Unggah Bukti</a></div>
+
 </body>
 </html>
