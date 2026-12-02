@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Guru - PKKM MAS IKER 2026</title>
+<style>
+body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:20px}
+.card{background:white;max-width:700px;margin:auto;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{font-size:22px;text-align:center;color:#1a3a5a}
+p{text-align:center;color:#666}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:15px 0;box-sizing:border-box}
+.guru{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:12px;border-radius:10px;margin-bottom:10px}
+.guru b{font-size:15px}
+a{background:#2563eb;color:white;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Panel Guru - Unggah Bukti Kinerja PKKM</h1>
+<p>MAS IKER - Tahun 2026<br>Silakan pilih nama untuk mengunggah bukti kinerja</p>
+<input type="text" placeholder="Cari nama guru..." onkeyup="cari(this.value)">
+<div id="list">
+<div class="guru"><b>1. Ulinnuril</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
+<div class="guru"><b>2. Nama Guru 2</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
+<div class="guru"><b>3. Nama Guru 3</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
+<div class="guru"><b>4. Nama Guru 4</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
+<div class="guru"><b>5. Nama Guru 5</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
+</div>
+<p style="font-size:12px">Link Drive bisa diganti per guru nanti</p>
+</div>
+<script>
+function cari(kata){
+  kata=kata.toLowerCase();
+  document.querySelectorAll('.guru').forEach(function(el){
+    el.style.display = el.innerText.toLowerCase().includes(kata) ? 'flex' : 'none';
+  });
+}
+</script>
+</body>
+</html>
