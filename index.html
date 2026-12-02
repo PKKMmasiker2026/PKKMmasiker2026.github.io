@@ -42,5 +42,13 @@ function tampil(f=""){const l=document.getElementById("list");l.innerHTML="";dat
 function filter(){tampil(document.getElementById("cari").value)}
 tampil();
 </script>
+<script>
+document.querySelectorAll('a').forEach(a=>{
+  if(a.textContent.includes('Unggah Bukti')){
+    a.href='https://drive.google.com/drive/folders/17wRL1VYksVJm4RsjY7SZU4BOX4AFHJPe';
+    a.target='_blank';
+  }
+});
+</script>
 </body>
 </html>
