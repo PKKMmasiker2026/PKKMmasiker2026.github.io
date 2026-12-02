@@ -5,37 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Panel Guru - PKKM MAS IKER 2026</title>
 <style>
-body{font-family:sans-serif;background:#f0f4f8;margin:0;padding:20px}
-.card{background:white;max-width:700px;margin:auto;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-h1{font-size:22px;text-align:center;color:#1a3a5a}
-p{text-align:center;color:#666}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:15px 0;box-sizing:border-box}
-.guru{display:flex;justify-content:space-between;align-items:center;background:#f8f9fa;padding:12px;border-radius:10px;margin-bottom:10px}
-.guru b{font-size:15px}
-a{background:#2563eb;color:white;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:13px}
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:20px}
+.card{max-width:600px;margin:auto;background:#fff;border-radius:20px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+h1{text-align:center;color:#1e3a5f;font-size:24px;line-height:1.3}
+p{text-align:center;color:#555}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:15px 0;box-sizing:border-box;font-size:16px}
+.guru{display:flex;justify-content:space-between;align-items:center;background:#f7f9fc;padding:12px 15px;border-radius:12px;margin-bottom:10px}
+.guru b{font-size:16px}
+.btn{background:#2563eb;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+.btn:hover{background:#1d4ed8}
+.note{text-align:center;color:#888;font-size:13px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>Panel Guru - Unggah Bukti Kinerja PKKM</h1>
 <p>MAS IKER - Tahun 2026<br>Silakan pilih nama untuk mengunggah bukti kinerja</p>
-<input type="text" placeholder="Cari nama guru..." onkeyup="cari(this.value)">
-<div id="list">
-<div class="guru"><b>1. Ulinnuril</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
-<div class="guru"><b>2. Nama Guru 2</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
-<div class="guru"><b>3. Nama Guru 3</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
-<div class="guru"><b>4. Nama Guru 4</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
-<div class="guru"><b>5. Nama Guru 5</b><a href="https://drive.google.com" target="_blank">Unggah Bukti</a></div>
-</div>
-<p style="font-size:12px">Link Drive bisa diganti per guru nanti</p>
+<input type="text" id="cari" placeholder="Cari nama guru..." onkeyup="filter()">
+<div id="list"></div>
+<p class="note">Link Drive bisa diganti per guru nanti</p>
 </div>
 <script>
-function cari(kata){
-  kata=kata.toLowerCase();
-  document.querySelectorAll('.guru').forEach(function(el){
-    el.style.display = el.innerText.toLowerCase().includes(kata) ? 'flex' : 'none';
+const data=[
+["Nur Hidayah, S.Pd.","#"],
+["Indriyati, S.Pd., M.Pd.","#"],
+["Ibnu Fajrul Falah, S.Pd","#"],
+["Anjar Divoyanti, S.Hum.","#"],
+["Rini Suprihatiningsih, SE","#"],
+["Lies Afriani Rohmi","#"],
+["Khuriyatul Abadiyah, SE","#"],
+["Anna Umi Sahara, SPd","#"],
+["Sobari, S.Pd","#"],
+["Siti Ainur Rohmah, S.Ag., M.Pd.","#"],
+["Siti Ulin Nuril Hidayah, S.Pd.","#"],
+["Ibnu Iman, SE., MM.","#"],
+["Musrohan, S.Pd.","#"]
+];
+function tampil(filter=""){
+  const list=document.getElementById("list");
+  list.innerHTML="";
+  data.forEach((g,i)=>{
+    if(g[0].toLowerCase().includes(filter.toLowerCase())){
+      list.innerHTML+=`<div class="guru"><b>${i+1}. ${g[0]}</b><button class="btn" onclick="window.open('${g[1]}','_blank')">Unggah Bukti</button></div>`;
+    }
   });
 }
+function filter(){ tampil(document.getElementById("cari").value); }
+tampil();
 </script>
 </body>
 </html>
